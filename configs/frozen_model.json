@@ -1,0 +1,16 @@
+{
+  "status": "development_locked_before_2025_test",
+  "development_run_id": "2f6a16b1cbab4ef8",
+  "factor_library_build": "99c0191c48d9cce6",
+  "training_years": "2020-2022",
+  "validation_years": "2023-2024",
+  "test_year": "2025",
+  "strategy": {"top_fraction": 0.2, "rebalance": "monthly", "weighting": "equal", "one_way_cost_bps": 10},
+  "composite": {"within_group": "equal", "across_analyst_groups": "equal", "joint_analyst_baseline": "equal"},
+  "missing_return_policy": "observed_holding_mean_v1",
+  "directions": {
+    "AF02": 1, "AF03": 1, "AF04": 1, "AF05": 1, "AF09": 1,
+    "AF12": 1, "AF13": 1, "AF15": -1, "AF18": -1,
+    "BF01": -1, "BF03": 1, "BF06": 1, "BF08": -1, "BF11": 1, "BF12": -1
+  }
+}

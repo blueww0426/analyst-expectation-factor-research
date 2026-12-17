@@ -1,0 +1,29 @@
+{
+  "status": "audit_candidates_only",
+  "tables": {
+    "AF_Co": {"key": ["Stkcd", "Updt"], "date": "Updt", "code": "Stkcd", "grain": "证券与资料更新日", "names": {"Stkcd": "stock_code", "Updt": "profile_updated_date", "Listdt": "first_listing_date"}},
+    "AF_Forecast": {"key": ["Stkcd", "ReportID", "Fenddt"], "date": "DeclareDate", "code": "Stkcd", "grain": "证券、研报与预测目标截止日；署名及记录版本待验证", "numeric": ["Feps"], "names": {"Stkcd": "stock_code", "Rptdt": "report_date", "DeclareDate": "publication_date", "Fenddt": "forecast_period_end", "ReportID": "report_id", "AnanmID": "analyst_identifiers", "Brokern": "broker_name", "Feps": "forecast_eps"}},
+    "SPT_LTDSTACHG": {"key": ["Stkcd", "Execudt", "Chgtype"], "date": "Execudt", "code": "Stkcd", "grain": "证券、执行日与上市状态事件类型", "names": {"Stkcd": "stock_code", "Execudt": "effective_date", "Annoudt": "announcement_date"}},
+    "SPT_Trdchg": {"key": ["Stkcd", "Execudt", "Chgtype"], "date": "Execudt", "code": "Stkcd", "grain": "证券、执行日与交易状态事件类型", "names": {"Stkcd": "stock_code", "Execudt": "effective_date", "Annoudt": "announcement_date"}},
+    "STK_INDUSTRYCLASS": {"key": ["Symbol", "IndustryClassificationID", "ImplementDate"], "date": "ImplementDate", "code": "Symbol", "grain": "证券、行业分类体系与生效日", "names": {"Symbol": "stock_code", "ImplementDate": "industry_effective_date", "IndustryClassificationID": "industry_system_id", "IndustryCode": "industry_code", "InstitutionID": "institution_id"}},
+    "IDX_Idxtrd": {"key": ["Indexcd", "Idxtrd01"], "date": "Idxtrd01", "code": "Indexcd", "grain": "指数与交易日", "numeric": ["Idxtrd02", "Idxtrd03", "Idxtrd04", "Idxtrd05", "Idxtrd06", "Idxtrd07", "Idxtrd08"], "names": {"Indexcd": "index_code", "Idxtrd01": "trade_date", "Idxtrd08": "index_return", "Idxtrd09": "index_name"}},
+    "TRD_Dalyr": {"key": ["Stkcd", "Trddt"], "date": "Trddt", "code": "Stkcd", "grain": "证券与交易日", "numeric": ["Opnprc", "Hiprc", "Loprc", "Clsprc", "Dnshrtrd", "Dnvaltrd", "Dsmvosd", "Dsmvtll", "Dretwd", "Dretnd", "Adjprcwd", "Adjprcnd"], "names": {"Stkcd": "stock_code", "Trddt": "trade_date", "Clsprc": "close_price", "Dretwd": "return_with_dividends", "Dretnd": "return_without_dividends", "Adjprcwd": "comparable_close_with_dividends", "Adjprcnd": "comparable_close_without_dividends", "Dsmvtll": "total_market_cap", "Markettype": "market_type", "Trdsta": "trade_status"}}
+  },
+  "diagnostics": {
+    "batch_rows": 40000,
+    "forecast_lag_days": [-1, 0, 1, 3, 7, 30, 90, 365],
+    "forecast_eps_bins": [-10, -1, 0, 1, 5, 10, 100],
+    "forecast_far_days": 1096,
+    "stock_return_bins": [-0.3, -0.2, -0.1, -0.05, 0, 0.05, 0.1, 0.2, 0.3],
+    "stock_cap_bins_thousands": [100000, 1000000, 10000000, 100000000, 1000000000],
+    "adjusted_return_tolerance": 0.0005,
+    "candidate_index_codes": ["000001", "000300", "000852", "000905", "000985", "399001"],
+    "a_share_market_codes": ["1", "4", "16", "32", "64"],
+    "st_trade_status_codes": ["2", "3", "5", "6", "8", "9", "11", "12", "14", "15"],
+    "observation_candidate": {"training": "2018—2022", "validation": "2023—2024", "test": "2025", "extension": "2026"}
+  },
+  "units": {
+    "TRD_Dalyr": {"Opnprc": "A 股人民币元；沪 B 美元；深 B 港币", "Hiprc": "A 股人民币元；沪 B 美元；深 B 港币", "Loprc": "A 股人民币元；沪 B 美元；深 B 港币", "Clsprc": "A 股人民币元；沪 B 美元；深 B 港币", "Dnshrtrd": "股", "Dnvaltrd": "A 股人民币元；沪 B 美元；深 B 港币", "Dsmvosd": "千货币单位，按市场区分币种", "Dsmvtll": "千货币单位，按市场区分币种", "Adjprcwd": "A 股人民币元；沪 B 美元；深 B 港币"},
+    "IDX_Idxtrd": {"Idxtrd07": "人民币，数量级待完整说明确认"}
+  }
+}

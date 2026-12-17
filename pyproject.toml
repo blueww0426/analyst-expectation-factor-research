@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "analyst-factors"
+version = "0.1.0"
+description = "Local CSMAR analyst expectations research"
+requires-python = ">=3.12"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+notebook = [
+    "jupyterlab>=4,<5",
+    "notebook>=7,<8",
+    "ipykernel>=6,<8",
+    "nbclient>=0.10,<1",
+    "nbconvert>=7,<8",
+    "matplotlib>=3.8,<4",
+]
+excel = ["openpyxl>=3.1,<4", "xlrd>=2,<3"]
+test = ["pytest>=8,<10"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["analyst_factors*"]

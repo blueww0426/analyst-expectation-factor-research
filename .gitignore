@@ -1,0 +1,56 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Jupyter cache
+.ipynb_checkpoints/
+
+# Local research data
+/data/
+/results/
+/output/
+*.sqlite
+*.sqlite3
+*.db
+*.parquet
+*.csv
+*.xlsx
+*.pkl
+*.pickle
+
+# Build artifacts
+build/
+dist/
+
+# Temporary files
+*.log
+*.tmp
+*.failed
+*.interrupted*
+*.superseded*
+*.bak
+
+# Credentials
+.env
+.env.*
+*.pem
+*.key
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Local development files
+AGENTS.md
+cleanup_project.ps1

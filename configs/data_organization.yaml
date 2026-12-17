@@ -1,0 +1,31 @@
+{
+  "input_desktop_folder": "量化数据",
+  "project_sources": ["data/incoming", "data/raw", "data/quarantine"],
+  "raw_directory": "data/raw",
+  "quarantine_directory": "data/quarantine",
+  "audit_directory": "data/organization",
+  "report_directory": "docs",
+  "ignore_suffixes": [".crdownload", ".part", ".tmp", ".download", ".partial"],
+  "download_row_threshold": 1000000,
+  "row_comparison_tables": ["AF_Forecast"],
+  "naming": {"date_format": "%Y%m%d", "part_width": 2},
+  "rules": {
+    "AF_Forecast": {"category": "analyst_forecasts", "name": "分析师 EPS 预测明细", "stem": "analyst_eps_forecast", "required": ["Stkcd", "Rptdt", "Fenddt", "DeclareDate", "Feps"], "dates": ["Rptdt", "DeclareDate", "Fenddt"], "naming_date": "Rptdt", "security": "Stkcd", "purpose": "核验盈利预测、修正与分歧的输入"},
+    "AF_Co": {"category": "stock_basic", "name": "上市公司基本情况", "stem": "stock_basic_information", "required": ["Stkcd", "Stknmec", "Updt", "Listdt"], "dates": ["Updt", "Listdt"], "security": "Stkcd", "purpose": "证券匹配与首次上市日期核验"},
+    "SPT_LTDSTACHG": {"category": "trading_status/listing_status", "name": "上市状态变动", "stem": "stock_listing_status_changes", "required": ["Stkcd", "Annoudt", "Execudt", "Stkstatbc", "Stkstatac"], "dates": ["Annoudt", "Execudt"], "naming_date": "Execudt", "security": "Stkcd", "purpose": "重建历史上市状态"},
+    "STK_INDUSTRYCLASS": {"category": "industry_classification", "name": "历史行业分类", "stem": "historical_industry_classification", "required": ["Symbol", "IndustryClassificationID", "ImplementDate", "IndustryCode"], "dates": ["ImplementDate"], "naming_date": "ImplementDate", "security": "Symbol", "purpose": "核验行业归属与生效时间"},
+    "TRD_Dalyr": {"category": "stock_daily", "name": "日个股回报率", "stem": "stock_daily_returns", "required": ["Stkcd", "Trddt", "Dretwd", "Markettype"], "dates": ["Trddt"], "naming_date": "Trddt", "security": "Stkcd", "purpose": "收益、价格、市值及交易状态的输入审计"},
+    "IDX_Idxtrd": {"category": "index_daily", "name": "国内指数日行情", "stem": "index_daily", "required": ["Indexcd", "Idxtrd01", "Idxtrd05", "Idxtrd08", "Idxtrd09"], "dates": ["Idxtrd01"], "naming_date": "Idxtrd01", "security": "Indexcd", "purpose": "验证交易日历和候选基准指数口径"},
+    "SPT_Trdchg": {"category": "trading_status/name_changes", "name": "证券简称及交易状态变动", "stem": "stock_name_changes", "required": ["Stkcd", "Stknmebc", "Stknmeac", "Chgtype", "Annoudt", "Execudt"], "dates": ["Annoudt", "Execudt"], "naming_date": "Execudt", "security": "Stkcd", "purpose": "核对历史证券简称和 ST 等事件状态"}
+  },
+  "requirements": {
+    "ST 特别处理": "日行情 Trdsta 可做在场记录的交叉核验，仍需完整事件历史",
+    "日常停复牌": "交易记录间断本身不足以识别停牌原因及完整历史",
+    "涨跌停": "需要可执行性分析所需的历史限制数据或经过确认的规则",
+    "利润表": "核验盈利数据与其公告可用日期",
+    "资产负债表": "核验估值等控制变量所需字段与可用日期",
+    "财务报告公告日期": "核验提前披露、修订与历史可用性",
+    "评级变化、目标价、官方一致预期和其他扩展数据": "按研究优先级确认并补充"
+  },
+  "safety": {"apply_requires_reviewed_plan_hash": true, "exact_copies_only_for_quarantine": true}
+}
