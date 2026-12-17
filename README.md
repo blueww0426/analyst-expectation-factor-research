@@ -256,31 +256,7 @@ analyst-expectation-factor-research/
 | `performance`、`visualization` | 绩效评价与图表 |
 | `research_pipeline` | 阶段调度与缓存契约 |
 
-### 使用说明
 
-研究环境采用 Python 3.12，依赖以 `pyproject.toml` 为准。在具有相应数据授权的本地环境中安装项目：
-
-```bash
-python -m pip install -e .
-```
-
-原始数据及证券级研究数据库不随仓库分发。完整复现需要按数据字典、配置与阶段契约准备合法的历史数据，并完成上游面板、分析师预测及因子库构建。已有正式上游产物后，可运行：
-
-```bash
-python main.py --stage research-full --period development --scheme main
-```
-
-独立测试须在研究方向、组合参数及训练结果冻结后执行：
-
-```bash
-python main.py --stage research-full --period test --scheme main --unlock-test
-```
-
-在具备正式开发期及测试期缓存的环境下，依次运行四个 Notebook；第三、第四个同时读取两个时期缓存。图表导出命令为：
-
-```bash
-python export_figures.py --project-root . --output-dir docs/images
-```
 
 Notebook 和绘图脚本依赖正式缓存，公开源码不等于附带完整可运行数据。无授权数据时可阅读经审查的汇总结果和图表。
 
